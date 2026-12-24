@@ -151,8 +151,6 @@ body:before,body:after,.nav{display:none}
 <div class="deck" id="deck"></div>
 <nav class="nav"><button id="pv" aria-label="上一頁">‹</button><div class="dots" id="dots"></div><button id="nx" aria-label="下一頁">›</button></nav>
 <script>
-// 組員資料請在這裡修改（姓名、負責項目）
-const TEAM=[['姓名 A','1 痛點說明'],['姓名 B','2 所提想法'],['姓名 C','3 方法功能'],['姓名 D','4 重點功能'],['姓名 E','5 專題總結']];
 const D={"N": 70, "SEC": 7, "COMP": [["報名與上課", 12], ["報名方式", 8], ["學習獎勵金", 15], ["生活津貼", 7], ["免費參訓", 13], ["離訓與退訓", 6], ["住宿與諮詢", 9]], "HIT4": 8, "HIT1": 6, "CUR": [1, 2, 5, 5, 6, 7, 8], "HITS": [{"sim": 73, "t": "領學習獎勵金的課程，每月訓練總時數要達100小時以上…"}, {"sim": 64, "t": "生活津貼和學習獎勵金對象不同，15歲到29歲的本國籍…"}, {"sim": 62, "t": "誰可以領學習獎勵金：15歲到29歲（以課程開訓日計算…"}, {"sim": 58, "t": "學習獎勵金什麼時候發：由分署在開訓後，每隔30日把當…"}], "TIT": ["學習獎勵金的發放目的，是…", "誰可以領學習獎勵金：15…", "領學習獎勵金的課程，每月…", "學習獎勵金的年齡怎麼算：…", "學習獎勵金能領多少錢：參…", "學習獎勵金能領多少錢：參…", "學習獎勵金不用事先申請，…", "學習獎勵金什麼時候發：由…", "學習獎勵金每個月以30日…", "學習獎勵金每個人領取次數…", "學習獎勵金不能和失業給付…", "學習獎勵金和生活津貼不一…", "學習獎勵金的訓練期間未到…", "學習獎勵金如果有不實申領…", "想知道哪些課程可以領學習…"], "SIMN": 15, "SAME": 12};
 const q=s=>document.querySelector(s),li=(a,f)=>a.map(f).join(''),PRINT=location.search.includes('print');
 const P=[];
@@ -164,9 +162,6 @@ P.push(`<div class="hero"><div>
 <div class="sl a" style="--d:1.3s">以前<b>人</b>找答案，現在<b>答案</b>找人</div>
 <div class="kick a" style="--d:1.6s">第 ○ 組 · AI智慧技術與應用專題</div></div>
 <svg class="net" id="net" viewBox="0 0 520 520"></svg></div>`);
-P.push(`<div class="kick">TEAM · 組員介紹</div><h1>我們是這一組</h1>
-<div class="team">${li(TEAM,(m,i)=>`<div class="cd tm a" style="--d:${.2+i*.14}s"><div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.2"/><path d="M3.5 21c.8-4.6 4.4-7 8.5-7s7.7 2.4 8.5 7z"/></svg></div><b>${m[0]}</b><span class="mono">0${i+1}</span><p>${m[1]}</p></div>`)}</div>
-<p class="cap a" style="--d:1.2s">※ 照片、姓名請依實際組員替換</p>`);
 P.push(`<div class="kick">01 · PAIN POINT · 待解問題</div><h1>想問一個問題，卻要一層一層點</h1>
 <div class="g2"><div>
 <div class="path">${li(['首頁','幫助中心','獎勵與津貼','學習獎勵金'],(t,i)=>`<span class="pc a" style="--d:${.2+i*.25}s">${t}</span><i class="a" style="--d:${.3+i*.25}s">›</i>`)}<span class="pc x a" style="--d:1.3s">找到的不是我要的 ✗</span></div>
